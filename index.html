@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="Social Hub V3 — dashboard media sosial pribadi yang ringan dan bisa dipasang.">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Social Hub V3</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--surface:#111827;--surface2:#172238;--line:#29364d;--muted:#9aa8bd;--text:#f4f7fb;--accent:#9b83ff;--cyan:#67e8f9;--danger:#fb7185}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:radial-gradient(ellipse at 12% 0%,#25204b 0,transparent 34%),radial-gradient(ellipse at 95% 12%,#103448 0,transparent 28%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1100px,100%);margin:auto;padding:22px 17px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:32px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:45px;height:45px;border-radius:15px;background:linear-gradient(135deg,#8b5cf6,#06b6d4);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 25px #4f46e555}
+.brand h1{font-size:17px;line-height:1.2;margin:0;letter-spacing:.4px}.brand small{color:var(--muted);font-size:11px}
+.clock{text-align:right;flex-shrink:0}.time{font-size:20px;font-weight:750;font-variant-numeric:tabular-nums}.date{font-size:11px;color:var(--muted)}
+.hero{margin-bottom:22px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:#b7a8ff}.hero h2{font-size:clamp(29px,6vw,43px);line-height:1.1;letter-spacing:-1.2px;margin:8px 0}.gradient{background:linear-gradient(90deg,#b8a5ff,#67e8f9);background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:13px;max-width:600px;margin:0}
+.installbar,.updatebar{display:none;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid #6254a2;background:#211c3c;border-radius:14px;margin-bottom:17px;font-size:12px}.installbar.show,.updatebar.show{display:flex}
+.searchrow{display:flex;gap:9px;align-items:center;margin:22px 0 17px}.searchbox{height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;flex:1;min-width:0;border:1px solid var(--line);border-radius:15px;background:#111827e8}.searchbox input{border:0;outline:0;background:transparent;color:var(--text);width:100%;min-width:0;font-size:14px}.searchbox input::placeholder{color:#7f8da4}
+.btn{border:1px solid #46536c;background:#202b40;color:var(--text);border-radius:11px;padding:9px 12px;font-size:12px;line-height:1.3}.btn:focus-visible,.app:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.btn:hover{border-color:#9b83ff}.primary{background:linear-gradient(110deg,#7549d8,#147f9e);border:0}.danger{border-color:#814353;color:#fecdd3}
+.filters{display:flex;gap:7px;overflow:auto;padding:1px 0 12px;scrollbar-width:thin}.chip{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:#111827;color:#b9c4d6;font-size:11px}.chip.active{background:#3a2d69;border-color:#8b75e8;color:white}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px}.sectionhead h3{font-size:14px;margin:0}.sectionhead span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px}
+.app{min-width:0;position:relative;display:flex;align-items:center;gap:11px;min-height:78px;padding:12px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#151e30,#101725);color:var(--text);text-decoration:none;transition:transform .16s,border-color .16s;overflow:hidden}
+.app:hover{transform:translateY(-2px);border-color:#7785b1}.app[hidden]{display:none}.app.dragging{opacity:.4}.app.dragover{outline:2px dashed var(--cyan);outline-offset:2px}
+.appicon{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;font-size:20px;font-weight:700;background:var(--tile,#29334a)}
+.apptext{min-width:0}.appname{font-size:13px;font-weight:700;overflow-wrap:anywhere}.appsub{font-size:10px;color:var(--muted)}
+.appactions{display:none;position:absolute;right:5px;top:5px;gap:3px}.editing .appactions{display:flex}.mini{width:23px;height:23px;border:0;border-radius:7px;background:#29364b;color:white;font-size:12px;padding:0}.empty{display:none;color:var(--muted);font-size:13px;padding:20px 2px}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:27px}.panel{padding:16px;border:1px solid var(--line);border-radius:17px;background:#111827d9}.panel h3{font-size:13px;margin:0 0 5px}.panel p{font-size:11px;color:var(--muted);margin:0 0 12px}.buttonrow{display:flex;gap:7px;flex-wrap:wrap}
+.form{display:none;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.form.show{display:grid}.form input,.form select{min-width:0;width:100%;background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text);font-size:12px}.form .wide{grid-column:1/-1}
+.note{margin-top:23px;text-align:center;color:#78869d;font-size:10px}.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#202b40;border:1px solid #45516b;color:white;border-radius:12px;padding:10px 14px;font-size:12px;transition:.2s;z-index:5;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){.wrap{padding:18px 13px 34px}.top{margin-bottom:27px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.app{padding:10px;gap:8px;min-height:74px}.appicon{width:38px;height:38px;flex-basis:38px}.panels{grid-template-columns:1fr}.searchrow>.btn{padding:9px 10px}.time{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo" aria-hidden="true">✦</div><div><h1>SOCIAL HUB</h1><small>V3 • Your social space</small></div></div>
+ <div class="clock"><div class="time" id="time">--:--:--</div><div class="date" id="date">Memuat tanggal…</div></div>
+</header>
+<div class="installbar" id="installBar"><span>Pasang Social Hub di layar utama.</span><button class="btn primary" id="installBtn">Install</button></div>
+<div class="updatebar" id="updateBar"><span>Pembaruan aplikasi tersedia.</span><button class="btn primary" id="updateBtn">Perbarui</button></div>
+<section class="hero"><div class="eyebrow">PERSONAL LAUNCHER</div><h2>Semua sosialmu.<br><span class="gradient">Satu dashboard.</span></h2><p>Akses platform favorit, cari pintasan, dan susun dashboard sesuai kebutuhanmu.</p></section>
+<div class="searchrow"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Cari media sosial…" autocomplete="off" aria-label="Cari aplikasi"></label><button class="btn" id="addTop" aria-label="Tambah pintasan">＋</button></div>
+<nav class="filters" id="filters" aria-label="Filter kategori">
+ <button class="chip active" data-filter="Semua">Semua</button><button class="chip" data-filter="Sosial">Sosial</button><button class="chip" data-filter="Pesan">Pesan</button><button class="chip" data-filter="Video">Video</button><button class="chip" data-filter="Profesional">Profesional</button><button class="chip" data-filter="Lainnya">Lainnya</button>
+</nav>
+<div class="sectionhead"><h3>✦ Aplikasi</h3><span id="count">12 pintasan</span></div>
+<section class="grid" id="apps" aria-label="Daftar aplikasi">
+<a class="app" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-name="Instagram" data-category="Sosial" data-icon="📸" data-sub="Foto & cerita"><div class="appicon" style="--tile:#542b50">📸</div><div class="apptext"><div class="appname">Instagram</div><div class="appsub">Foto & cerita</div></div></a>
+<a class="app" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" data-name="Facebook" data-category="Sosial" data-icon="f" data-sub="Teman & komunitas"><div class="appicon" style="--tile:#183d72">f</div><div class="apptext"><div class="appname">Facebook</div><div class="appsub">Teman & komunitas</div></div></a>
+<a class="app" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" data-name="TikTok" data-category="Video" data-icon="♪" data-sub="Video pendek"><div class="appicon" style="--tile:#28313a">♪</div><div class="apptext"><div class="appname">TikTok</div><div class="appsub">Video pendek</div></div></a>
+<a class="app" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" data-name="YouTube" data-category="Video" data-icon="▶" data-sub="Video & kanal"><div class="appicon" style="--tile:#69242b">▶</div><div class="apptext"><div class="appname">YouTube</div><div class="appsub">Video & kanal</div></div></a>
+<a class="app" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer" data-name="WhatsApp" data-category="Pesan" data-icon="☏" data-sub="Pesan & panggilan"><div class="appicon" style="--tile:#155b45">☏</div><div class="apptext"><div class="appname">WhatsApp</div><div class="appsub">Pesan & panggilan</div></div></a>
+<a class="app" href="https://web.telegram.org/" target="_blank" rel="noopener noreferrer" data-name="Telegram" data-category="Pesan" data-icon="➤" data-sub="Chat & channel"><div class="appicon" style="--tile:#174b6d">➤</div><div class="apptext"><div class="appname">Telegram</div><div class="appsub">Chat & channel</div></div></a>
+<a class="app" href="https://x.com/" target="_blank" rel="noopener noreferrer" data-name="X" data-category="Sosial" data-icon="𝕏" data-sub="Percakapan & berita"><div class="appicon" style="--tile:#30343b">𝕏</div><div class="apptext"><div class="appname">X</div><div class="appsub">Percakapan & berita</div></div></a>
+<a class="app" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" data-name="LinkedIn" data-category="Profesional" data-icon="in" data-sub="Profesional"><div class="appicon" style="--tile:#164b72">in</div><div class="apptext"><div class="appname">LinkedIn</div><div class="appsub">Profesional</div></div></a>
+<a class="app" href="https://www.reddit.com/" target="_blank" rel="noopener noreferrer" data-name="Reddit" data-category="Lainnya" data-icon="◉" data-sub="Forum komunitas"><div class="appicon" style="--tile:#713c27">◉</div><div class="apptext"><div class="appname">Reddit</div><div class="appsub">Forum komunitas</div></div></a>
+<a class="app" href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" data-name="Pinterest" data-category="Lainnya" data-icon="P" data-sub="Ide & inspirasi"><div class="appicon" style="--tile:#6c2638">P</div><div class="apptext"><div class="appname">Pinterest</div><div class="appsub">Ide & inspirasi</div></div></a>
+<a class="app" href="https://discord.com/app" target="_blank" rel="noopener noreferrer" data-name="Discord" data-category="Pesan" data-icon="◈" data-sub="Komunitas & chat"><div class="appicon" style="--tile:#343b78">◈</div><div class="apptext"><div class="appname">Discord</div><div class="appsub">Komunitas & chat</div></div></a>
+<a class="app" href="https://www.threads.net/" target="_blank" rel="noopener noreferrer" data-name="Threads" data-category="Sosial" data-icon="@" data-sub="Obrolan publik"><div class="appicon" style="--tile:#34343b">@</div><div class="apptext"><div class="appname">Threads</div><div class="appsub">Obrolan publik</div></div></a>
+</section>
+<div class="empty" id="empty">Tidak ada aplikasi yang cocok.</div>
+<section class="panels">
+ <div class="panel"><h3>Kelola pintasan</h3><p>Tambah aplikasi sendiri, ubah urutan dengan drag-and-drop, atau hapus pintasan tambahan.</p><div class="buttonrow"><button class="btn primary" id="toggleForm">＋ Tambah aplikasi</button><button class="btn" id="editMode">Atur urutan / hapus</button></div>
+  <form class="form" id="addForm">
+   <input id="appName" placeholder="Nama aplikasi" maxlength="30" required>
+   <input id="appUrl" type="url" placeholder="https://alamat-situs.com" required>
+   <select id="appCategory"><option>Sosial</option><option>Pesan</option><option>Video</option><option>Profesional</option><option>Lainnya</option></select>
+   <input id="appIcon" placeholder="Ikon / emoji (opsional)" maxlength="4">
+   <button class="btn primary wide" type="submit">Simpan pintasan</button>
+  </form>
+ </div>
+ <div class="panel"><h3>Backup & pemulihan</h3><p>Ekspor daftar pintasan sebagai file JSON atau pulihkan dari file backup sebelumnya.</p><div class="buttonrow"><button class="btn" id="exportBtn">Ekspor backup</button><button class="btn" id="importBtn">Impor backup</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div>
+</section>
+<div class="note">Social Hub V3 • Data kustom tersimpan lokal di browser ini. Backup secara berkala jika diperlukan.</div>
+</main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), grid=$('#apps'), STORE='socialHubV3', ORDER='socialHubV3Order';
+let activeFilter='Semua', editing=false, deferredInstall=null, waitingWorker=null, toastTimer;
+const defaults=[...grid.querySelectorAll('.app')].map(a=>({name:a.dataset.name,url:a.href,category:a.dataset.category,icon:a.dataset.icon,sub:a.dataset.sub,custom:false}));
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function clock(){const d=new Date();$('#time').textContent=d.toLocaleTimeString('id-ID',{hour12:false});$('#date').textContent=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}clock();setInterval(clock,1000);
+function safeUrl(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}}
+function readCustom(){try{const x=JSON.parse(localStorage.getItem(STORE)||'[]');return Array.isArray(x)?x.filter(v=>v&&typeof v.name==='string'&&safeUrl(v.url)&&typeof v.category==='string').slice(0,100):[]}catch{return []}}
+function persist(){const custom=[...grid.children].filter(a=>a.dataset.custom==='1').map(dataFromCard);try{localStorage.setItem(STORE,JSON.stringify(custom));localStorage.setItem(ORDER,JSON.stringify([...grid.children].map(a=>a.dataset.key)))}catch{toast('Penyimpanan penuh. Ekspor backup atau hapus data lama.')}}
+function dataFromCard(a){return{name:a.dataset.name,url:a.href,category:a.dataset.category,icon:a.dataset.icon,sub:a.dataset.sub||'Pintasan tambahan',custom:a.dataset.custom==='1'}}
+function card(item){const a=document.createElement('a');a.className='app';a.href=safeUrl(item.url)||'#';a.target='_blank';a.rel='noopener noreferrer';a.dataset.name=item.name;a.dataset.category=item.category||'Lainnya';a.dataset.icon=item.icon||item.name.slice(0,1).toUpperCase();a.dataset.sub=item.sub||'Pintasan favorit';a.dataset.custom=item.custom?'1':'0';a.dataset.key=(item.custom?'c:':'d:')+item.name.toLowerCase()+':'+a.href;
+ const icon=document.createElement('div');icon.className='appicon';icon.textContent=a.dataset.icon;const txt=document.createElement('div');txt.className='apptext';const nm=document.createElement('div');nm.className='appname';nm.textContent=item.name;const sub=document.createElement('div');sub.className='appsub';sub.textContent=a.dataset.sub;txt.append(nm,sub);a.append(icon,txt);
+ const actions=document.createElement('span');actions.className='appactions';if(item.custom){const del=document.createElement('button');del.className='mini';del.type='button';del.textContent='×';del.title='Hapus '+item.name;del.setAttribute('aria-label','Hapus '+item.name);del.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();a.remove();persist();filterCards()});actions.append(del)}a.append(actions);
+ a.draggable=editing;a.addEventListener('dragstart',e=>{if(!editing){e.preventDefault();return}a.classList.add('dragging');e.dataTransfer.setData('text/plain',a.dataset.key)});a.addEventListener('dragend',()=>{a.classList.remove('dragging');grid.querySelectorAll('.dragover').forEach(x=>x.classList.remove('dragover'));persist()});a.addEventListener('dragover',e=>{if(!editing)return;e.preventDefault();a.classList.add('dragover')});a.addEventListener('dragleave',()=>a.classList.remove('dragover'));a.addEventListener('drop',e=>{if(!editing)return;e.preventDefault();a.classList.remove('dragover');const dragged=[...grid.children].find(x=>x.dataset.key===e.dataTransfer.getData('text/plain'));if(dragged&&dragged!==a){const r=a.getBoundingClientRect();grid.insertBefore(dragged,e.clientY<r.top+r.height/2?a:a.nextSibling);persist()}});return a}
+function render(){grid.replaceChildren();const items=[...defaults,...readCustom()];let ordered=items;try{const keys=JSON.parse(localStorage.getItem(ORDER)||'[]');if(Array.isArray(keys)&&keys.length){const map=new Map(items.map(x=>{const k=(x.custom?'c:':'d:')+x.name.toLowerCase()+':'+safeUrl(x.url);return[k,x]}));ordered=[...keys.map(k=>map.get(k)).filter(Boolean),...items.filter(x=>!keys.includes((x.custom?'c:':'d:')+x.name.toLowerCase()+':'+safeUrl(x.url)))];}}catch{}ordered.forEach(x=>grid.append(card(x)));grid.classList.toggle('editing',editing);filterCards()}
+function filterCards(){const q=$('#search').value.trim().toLowerCase();let n=0;[...grid.children].forEach(a=>{const ok=(activeFilter==='Semua'||a.dataset.category===activeFilter)&&(a.dataset.name+' '+a.dataset.sub+' '+a.dataset.category).toLowerCase().includes(q);a.hidden=!ok;if(ok)n++});$('#count').textContent=n+' aplikasi';$('#empty').style.display=n?'none':'block'}
+render();
+$('#search').addEventListener('input',filterCards);
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;activeFilter=b.dataset.filter;$('#filters').querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));filterCards()});
+function showForm(){const f=$('#addForm');f.classList.toggle('show');if(f.classList.contains('show'))$('#appName').focus()}
+$('#toggleForm').onclick=showForm;$('#addTop').onclick=showForm;
+$('#editMode').onclick=()=>{editing=!editing;render();$('#editMode').textContent=editing?'Selesai mengatur':'Atur urutan / hapus';toast(editing?'Mode pengaturan aktif. Seret kartu untuk mengubah urutan.':'Urutan disimpan.')};
+$('#addForm').addEventListener('submit',e=>{e.preventDefault();const name=$('#appName').value.trim(),url=safeUrl($('#appUrl').value.trim());if(!name||!url){toast('Nama dan URL HTTP/HTTPS yang valid diperlukan.');return}if([...grid.children].some(a=>a.dataset.name.toLowerCase()===name.toLowerCase())){toast('Nama aplikasi sudah ada.');return}const item={name,url,category:$('#appCategory').value,icon:$('#appIcon').value.trim()||name.slice(0,1).toUpperCase(),sub:'Pintasan favorit',custom:true};grid.append(card(item));persist();$('#addForm').reset();$('#addForm').classList.remove('show');filterCards();toast('Pintasan ditambahkan.')});
+$('#exportBtn').onclick=()=>{const payload={app:'Social Hub',version:3,exportedAt:new Date().toISOString(),custom:readCustom(),order:[...grid.children].map(a=>a.dataset.key)};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='social-hub-backup.json';a.click();URL.revokeObjectURL(url);toast('Backup berhasil dibuat.')};
+$('#importBtn').onclick=()=>$('#importFile').click();
+$('#importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(x.app!=='Social Hub'||!Array.isArray(x.custom))throw Error('Format backup tidak dikenali.');const valid=x.custom.filter(v=>v&&typeof v.name==='string'&&v.name.trim()&&safeUrl(v.url)&&typeof v.category==='string').slice(0,100);if(!confirm('Pulihkan '+valid.length+' pintasan dari backup? Pintasan tambahan saat ini akan diganti.'))return;localStorage.setItem(STORE,JSON.stringify(valid));if(Array.isArray(x.order))localStorage.setItem(ORDER,JSON.stringify(x.order));render();toast('Backup berhasil dipulihkan.')}catch(err){toast(err.message||'File backup tidak valid.')}finally{e.target.value=''}});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('#installBar').classList.add('show')});
+$('#installBtn').onclick=async()=>{if(!deferredInstall){toast('Gunakan menu Chrome > Instal aplikasi.');return}deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('#installBar').classList.remove('show')};
+window.addEventListener('appinstalled',()=>{$('#installBar').classList.remove('show');toast('Social Hub berhasil dipasang.')});
+if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js');if(reg.waiting){waitingWorker=reg.waiting;$('#updateBar').classList.add('show')}reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){waitingWorker=w;$('#updateBar').classList.add('show')}})});navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload())}catch{toast('Mode offline belum aktif. Periksa hosting HTTPS.')}})}
+$('#updateBtn').onclick=()=>{if(waitingWorker)waitingWorker.postMessage({type:'SKIP_WAITING'});else location.reload()};
+</script>
+</body></html>
