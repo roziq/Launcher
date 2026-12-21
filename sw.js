@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='social-hub-v3.2.0';
+const CACHE='social-hub-v3.3.0';
 const BASE='/Launcher/';
 const CORE=[
   BASE,
