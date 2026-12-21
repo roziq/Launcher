@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "/Launcher/",
   "name": "Social Hub V3 — Launcher Sosmed",
   "short_name": "Social Hub",
   "description": "Dashboard media sosial pribadi yang ringan dan dapat dipasang.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/Launcher/",
+  "scope": "/Launcher/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#090d18",
@@ -32,5 +32,10 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "prefer_related_applications": false
 }
