@@ -1,9 +1,11 @@
 'use strict';
-const CACHE='social-hub-v3.3.0';
+const CACHE='social-hub-v3.4.0';
 const BASE='/Launcher/';
 const CORE=[
   BASE,
   BASE+'index.html',
+  BASE+'pkg/social_hub.js',
+  BASE+'pkg/social_hub_bg.wasm',
   BASE+'manifest.webmanifest',
   BASE+'icons/icon-192.png',
   BASE+'icons/icon-512.png',

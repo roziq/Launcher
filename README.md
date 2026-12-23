@@ -44,3 +44,12 @@ FITUR
 CATATAN
 Social Hub hanya menyimpan aset launcher untuk akses offline. Membuka layanan sosial tetap memerlukan internet.
 Data pintasan kustom disimpan lokal pada browser/perangkat. Gunakan backup secara berkala.
+
+VERSI RUST (3.4)
+Logika aplikasi ada di src/lib.rs. Folder pkg/ berisi hasil kompilasi; unggah juga ke root repository.
+Build ulang setelah mengubah kode Rust:
+  rustup target add wasm32-unknown-unknown
+  cargo install wasm-bindgen-cli --version 0.2.100 --locked
+  cargo build --release --target wasm32-unknown-unknown
+  wasm-bindgen --target web --no-typescript --out-dir pkg target/wasm32-unknown-unknown/release/social_hub.wasm
+Setelah build, naikkan nama CACHE di sw.js. Folder target/ tidak perlu di-commit.
